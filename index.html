@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>📘 STAT1253 | الاحتمالات والإحصاء – المرجع الشامل مع 10 أمثلة على بايز</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.8;
+            padding: 15px;
+        }
+        .book {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #0d0d1a;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.8), 0 0 0 2px #4a4a6a inset, 0 0 0 3px #ffd700 inset;
+        }
+        @media (max-width: 768px) {
+            body { padding: 8px; }
+            .book { padding: 12px; }
+        }
+        .cover {
+            background: linear-gradient(145deg, #1a1a2e, #0a0a1a);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 5px solid #ffd700;
+            border-top: 5px solid #ffd700;
+        }
+        .cover h1 {
+            font-size: 2.8em;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        .cover h2 {
+            font-size: 1.5em;
+            color: #7fffd4;
+        }
+        .chapter-title {
+            font-size: 1.8em;
+            color: #ffd700;
+            border-right: 8px solid #ffd700;
+            padding-right: 20px;
+            margin: 35px 0 20px;
+            background: linear-gradient(90deg, #1a1a3a, transparent);
+            padding: 12px 20px;
+            border-radius: 0 20px 20px 0;
+        }
+        .card {
+            background: #14142b;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 18px 0;
+            border: 1px solid #4a4a6a;
+            transition: 0.2s;
+        }
+        .card:hover {
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255,215,0,0.15);
+        }
+        .card-title {
+            font-size: 1.5em;
+            color: #7fffd4;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 6px;
+        }
+        .math {
+            background: #0a0a1a;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.1rem;
+            direction: ltr;
+            margin: 12px 0;
+            overflow-x: auto;
+        }
+        .step-solution {
+            background: #0a0a1a;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 10px;
+            border-right: 4px solid #ffd700;
+        }
+        .step {
+            margin-bottom: 10px;
+            padding: 6px 10px;
+            background: #1a1a3a;
+            border-radius: 8px;
+        }
+        .step-number {
+            display: inline-block;
+            background: #ffd700;
+            color: #0a0a0a;
+            width: 24px;
+            height: 24px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 0.85em;
+        }
+        .calc-note {
+            background: #2a2a4a;
+            border-right: 5px solid #25D366;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 18px;
+            margin: 20px 0;
+        }
+        .example-card {
+            background: #1a1a3a;
+            border-radius: 15px;
+            padding: 15px;
+            border: 1px solid #7fffd4;
+        }
+        .bayes-card {
+            background: linear-gradient(135deg, #1a2a3a, #0f1a2a);
+            border-right: 5px solid #ffd700;
+        }
+        .formula-box {
+            background: #0a0a1a;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 15px 0;
+            font-size: 1.2em;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-left: 8px;
+        }
+        .badge-rule { background: #ffd700; color: #0a0a0a; }
+        .badge-example { background: #4caf50; color: white; }
+        .badge-bayes { background: #2196f3; color: white; }
+        .text-gold { color: #ffd700; }
+        .text-aqua { color: #7fffd4; }
+        .text-green { color: #4caf50; }
+        .text-blue { color: #2196f3; }
+        .key-point {
+            background: #2a2a4a;
+            border-right: 5px solid #ffd700;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 10px;
+        }
+        .footer {
+            margin-top: 35px;
+            padding: 18px;
+            background: #0a0a1a;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #ffd700;
+        }
+        .footer-btn {
+            background: #ffd700;
+            color: #0a0a0a;
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95em;
+            cursor: pointer;
+            margin: 4px;
+            font-weight: bold;
+        }
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #ffd700;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            border: none;
+            z-index: 1000;
+        }
+        @media print {
+            .print-btn, .footer-btn { display: none; }
+        }
+        hr { border-color: #4a4a6a; margin: 12px 0; }
+        
+        /* English translation styling - added without altering original */
+        .eng {
+            display: block;
+            font-size: 0.85em;
+            color: #bbbbdd;
+            margin-top: 6px;
+            margin-bottom: 6px;
+            padding-top: 4px;
+            border-top: 1px dashed #4a4a6a;
+            direction: ltr;
+            text-align: left;
+            font-style: italic;
+            letter-spacing: 0.3px;
+        }
+        .eng-inline {
+            font-size: 0.85em;
+            color: #bbbbdd;
+            margin-right: 8px;
+            direction: ltr;
+            display: inline-block;
+        }
+        .card-title .eng-inline {
+            display: inline;
+            margin-right: 12px;
+            font-weight: normal;
+        }
+        .step .eng {
+            margin-top: 4px;
+            border-top: none;
+            padding-top: 0;
+            font-size: 0.8em;
+        }
+        .formula-box .eng {
+            text-align: center;
+            border-top: none;
+            margin-top: 4px;
+        }
+        .key-point .eng {
+            border-top: none;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="book" id="bookContent">
+    <!-- الغلاف + ENGLISH TRANSLATION -->
+    <div class="cover">
+        <h1>📊 الاحتمالات والإحصاء <span style="font-size:0.5em;">STAT1253</span></h1>
+        <div class="eng">Probability and Statistics | STAT1253</div>
+        <h2>الدرس الثالث – الرابع – الخامس – السادس</h2>
+        <div class="eng">Lessons 3–6: Probability | Conditional Probability | Bayes' Theorem | Random Variables | Expectation | Variance</div>
+        <p class="text-aqua">الاحتمال | الاحتمال الشرطي | قاعدة بايز | المتغيرات العشوائية | القيمة المتوقعة | التباين</p>
+        <div class="eng">Probability | Conditional Probability | Bayes' Rule | Random Variables | Expected Value | Variance</div>
+        <p class="text-gold">📚 10 أمثلة تفصيلية على قاعدة بايز + أمثلة على الاحتمال الشرطي</p>
+        <div class="eng">📚 10 detailed examples on Bayes' Theorem + conditional probability examples</div>
+    </div>
+
+    <!-- ==================== القسم 1: قوانين الاحتمالات الأساسية ==================== -->
+    <div class="chapter-title">📐 قوانين الاحتمالات الأساسية</div>
+    <div class="eng" style="margin-top:-15px; margin-bottom:15px;">📐 Fundamental Probability Laws</div>
+    
+    <div class="card">
+        <div class="card-title">📌 القوانين الرئيسية مع شرح متى تستخدم <span class="eng-inline">| Main Laws & When to Use</span></div>
+        <div class="formula-box">
+            \[ P(A) = \frac{\text{عدد النواتج المواتية}}{\text{العدد الكلي للنواتج}} \]
+            <p class="text-aqua" style="font-size:0.9em;">✓ تستخدم عندما تكون جميع النتائج متساوية الاحتمال</p>
+            <div class="eng">✓ Used when all outcomes are equally likely</div>
+        </div>
+        <div class="formula-box">
+            \[ P(A \cup B) = P(A) + P(B) - P(A \cap B) \]
+            <p class="text-aqua" style="font-size:0.9em;">✓ تستخدم لحساب احتمال اتحاد حدثين (أو حدثين معاً)</p>
+            <div class="eng">✓ Used to calculate the probability of the union of two events</div>
+        </div>
+        <div class="formula-box">
+            \[ P(B|A) = \frac{P(A \cap B)}{P(A)} \]
+            <p class="text-aqua" style="font-size:0.9em;">✓ تستخدم لحساب احتمال وقوع B بشرط وقوع A</p>
+            <div class="eng">✓ Used to compute probability of B given A has occurred</div>
+        </div>
+        <div class="formula-box">
+            \[ P(A \cap B) = P(A) \times P(B) \quad \text{(إذا كان A و B مستقلين)} \]
+            <p class="text-aqua" style="font-size:0.9em;">✓ تستخدم عندما لا يؤثر وقوع حدث على الآخر</p>
+            <div class="eng">✓ Used when events are independent (occurrence of one does not affect the other)</div>
+        </div>
+    </div>
+
+    <!-- ==================== القسم 2: أمثلة على الاحتمالات والاحتمال الشرطي ==================== -->
+    <div class="chapter-title">🎲 أمثلة على الاحتمالات والاحتمال الشرطي</div>
+    <div class="eng" style="margin-top:-15px; margin-bottom:15px;">🎲 Examples on Probability & Conditional Probability</div>
+
+    <div class="examples-grid">
+        <div class="example-card">
+            <h3 class="text-gold">📌 مثال 1: احتمال حجر النرد</h3>
+            <div class="eng">📌 Example 1: Die Roll Probability</div>
+            <p>رمي حجر نرد متوازن، ما احتمال الحصول على عدد زوجي؟</p>
+            <div class="eng">A fair die is rolled. What is the probability of getting an even number?</div>
+            <div class="step-solution">
+                <div class="step"><span class="step-number">1</span> النواتج الممكنة: {1,2,3,4,5,6} → N=6<div class="eng">Possible outcomes: {1,2,3,4,5,6} → N=6</div></div>
+                <div class="step"><span class="step-number">2</span> النواتج المواتية (زوجي): {2,4,6} → n=3<div class="eng">Favorable outcomes (even): {2,4,6} → n=3</div></div>
+                <div class="step"><span class="step-number">3</span> \(P=\frac{3}{6}=0.5\)<div class="eng">Probability = 0.5</div></div>
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h3 class="text-gold">📌 مثال 2: قاعدة الجمع</h3>
+            <div class="eng">📌 Example 2: Addition Rule</div>
+            <p>P(A)=0.4, P(B)=0.5, P(A∩B)=0.2. أوجد P(A∪B)</p>
+            <div class="eng">Given P(A)=0.4, P(B)=0.5, P(A∩B)=0.2. Find P(A∪B).</div>
+            <div class="step-solution">
+                <div class="step"><span class="step-number">1</span> \(P(A∪B)=P(A)+P(B)-P(A∩B)\)<div class="eng">Addition rule formula</div></div>
+                <div class="step"><span class="step-number">2</span> \(=0.4+0.5-0.2=0.7\)<div class="eng">Result = 0.7</div></div>
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h3 class="text-gold">📌 مثال 3: الاحتمال الشرطي</h3>
+            <div class="eng">📌 Example 3: Conditional Probability</div>
+            <p>في عائلة لديها ولدان، ما احتمال أن يكون الولد الأكبر ذكراً بشرط وجود ذكر على الأقل؟</p>
+            <div class="eng">In a family with two children, what is the probability that the elder child is a boy given that there is at least one boy?</div>
+            <div class="step-solution">
+                <div class="step"><span class="step-number">1</span> الفضاء: {BB, BG, GB, GG}، A=ذكر على الأقل {BB,BG,GB}، B=الأكبر ذكر {BB,BG}<div class="eng">Sample space: {BB, BG, GB, GG}, A = at least one boy, B = elder is boy</div></div>
+                <div class="step"><span class="step-number">2</span> \(P(B|A)=\frac{P(B∩A)}{P(A)}=\frac{2/4}{3/4}=\frac{2}{3}\)<div class="eng">Conditional probability = 2/3</div></div>
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h3 class="text-gold">📌 مثال 4: الاستقلال</h3>
+            <div class="eng">📌 Example 4: Independence</div>
+            <p>رمي قطعة نقود مرتين، هل الحدثان "أول مرة صورة" و"ثاني مرة صورة" مستقلان؟</p>
+            <div class="eng">Tossing a coin twice. Are the events "first toss is heads" and "second toss is heads" independent?</div>
+            <div class="step-solution">
+                <div class="step"><span class="step-number">1</span> P(أول صورة)=0.5، P(ثاني صورة)=0.5، P(الاثنان)=0.25<div class="eng">P(first heads)=0.5, P(second heads)=0.5, P(both)=0.25</div></div>
+                <div class="step"><span class="step-number">2</span> \(0.5×0.5=0.25\) ✓ إذن مستقلان<div class="eng">0.5×0.5 = 0.25 → independent</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- أمثلة إضافية على الاحتمال الشرطي -->
+    <div class="card">
+        <div class="card-title">📊 أمثلة إضافية على الاحتمال الشرطي <span class="eng-inline">| Additional Conditional Probability Examples</span></div>
+        <div class="examples-grid">
+            <div class="example-card">
+                <h3 class="text-aqua">🔹 مثال 5: سحب كرات</h3>
+                <div class="eng">🔹 Example 5: Drawing balls</div>
+                <p>صندوق به 3 كرات حمراء و2 زرقاء، سحب كرتين بدون إرجاع. ما احتمال أن تكون الثانية حمراء بشرط أن الأولى حمراء؟</p>
+                <div class="eng">A box contains 3 red and 2 blue balls. Two balls are drawn without replacement. Probability that the second is red given the first is red?</div>
+                <div class="step-solution">
+                    <div class="step">بعد سحب الأولى حمراء: المتبقي 2 حمراء، 2 زرقاء → \(P=\frac{2}{4}=0.5\)<div class="eng">After first red: remaining 2 red, 2 blue → probability = 2/4 = 0.5</div></div>
+                </div>
+            </div>
+            <div class="example-card">
+                <h3 class="text-aqua">🔹 مثال 6: اختبار طبي</h3>
+                <div class="eng">🔹 Example 6: Medical test</div>
+                <p>اختبار يكشف المرض بنسبة 95%، احتمال الخطأ 5%. إذا كان 2% من السكان مصابين، ما احتمال الإصابة بشرط نتيجة إيجابية؟</p>
+                <div class="eng">Test detects disease with 95% accuracy, false positive 5%. Disease prevalence 2%. Probability of disease given positive test?</div>
+                <div class="step-solution">
+                    <div class="step">باستخدام بايز: \(P=\frac{0.02×0.95}{0.02×0.95+0.98×0.05}=\frac{0.019}{0.019+0.049}=0.279\)<div class="eng">Using Bayes: 0.019/(0.019+0.049) = 0.279</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== القسم 3: 10 أمثلة على قاعدة بايز ==================== -->
+    <div class="chapter-title">🧠 10 أمثلة تفصيلية على قاعدة بايز (Bayes' Theorem)</div>
+    <div class="eng" style="margin-top:-15px; margin-bottom:15px;">🧠 10 Detailed Examples on Bayes' Theorem</div>
+
+    <div class="card">
+        <div class="card-title">📌 صيغة قاعدة بايز ومتى تستخدمها <span class="eng-inline">| Bayes' Formula & When to Apply</span></div>
+        <div class="formula-box">
+            \[ P(B_j|A) = \frac{P(B_j) \cdot P(A|B_j)}{\sum_{i=1}^{n} P(B_i) \cdot P(A|B_i)} \]
+        </div>
+        <div class="key-point">
+            <p class="text-gold">✨ متى تستخدم قاعدة بايز؟</p>
+            <div class="eng">✨ When to use Bayes' Theorem?</div>
+            <p>✓ عندما نعرف الاحتمالات السابقة (Prior probabilities) ونريد تحديثها بناءً على معلومات جديدة</p>
+            <div class="eng">✓ When we know prior probabilities and want to update them given new evidence</div>
+            <p>✓ عندما نعرف احتمال الحدث بشرط كل سبب، ونريد حساب احتمال السبب بشرط الحدث</p>
+            <div class="eng">✓ When we know the probability of an event given each cause, and we want the probability of a cause given the event</div>
+            <p>✓ في التشخيص الطبي، التنقيب عن البيانات، الذكاء الاصطناعي، واختبارات الفرضيات</p>
+            <div class="eng">✓ In medical diagnosis, data mining, AI, and hypothesis testing</div>
+        </div>
+    </div>
+
+    <!-- الأمثلة العشرة على بايز -->
+    <div class="examples-grid" style="grid-template-columns: 1fr;">
+        
+        <!-- مثال 1 -->
+        <div class="example-card bayes-card">
+            <h3 class="text-gold">📌 مثال 1: آلات الإنتاج (الكلاسيكي)</h3>
+            <div class="eng">📌 Example 1: Production Machines (Classic)</div>
+            <p><strong>المسألة:</strong> مصنع به 3 آلات: الأولى تنتج 30% والثانية 45% والثالثة 25%. نسبة العيوب: 2%، 3%، 2% على التوالي. إذا اخترنا منتج عشوائياً وكان معيباً، ما احتمال أن يكون من الآلة الثانية؟</p>
+            <div class="eng"><strong>Problem:</strong> Three machines produce 30%, 45%, 25% of products. Defect rates: 2%, 3%, 2%. A random product is defective. Probability it comes from machine 2?</div>
+            <div class="step-solution">
+                <div class="step"><span class="step-number">1</span> B1=آلة1، B2=آلة2، B3=آلة3، A=معيب <div class="eng">B1=Machine1, B2=Machine2, B3=Machine3, A=defective</div></div>
+                <div class="step"><span class="step-number">2</span> P(B1)=0.3, P(B2)=0.45, P(B3)=0.25</div>
+                <div class="step"><span class="step-number">3</span> P(A|B1)=0.02, P(A|B2)=0.03, P(A|B3)=0.02</div>
+                <div class="step"><span class="step-number">4</span> P(A)=0.3×0.02+0.45×0.03+0.25×0.02=0.006+0.0135+0.005=0.0245</div>
+                <div class="step"><span class="step-number">5</span> \(P(B2|A)=\frac{0.45×0.03}{0.0245}=\frac{0.0135}{0.0245}=0.551\)<div class="eng">Probability ≈ 0.551 (55.1%)</div></div>
+            </div>
+        </div>
+
+        <!-- مثال 2 -->
+        <div class="example-card bayes-card">
+            <h3 class="text-gold">📌 مثال 2: اختبار طبي (كشف المرض)</h3>
+            <div class="eng">📌 Example 2: Medical Test (Disease Screening)</div>
+            <p><strong>المسألة:</strong> مرض يصيب 1% من السكان. اختبار حساسيته 99% (يكشف المرضى) ونوعيته 95% (سلبي للأصحاء). إذا كانت نتيجة الشخص إيجابية، ما احتمال إصابته بالمرض؟</p>
+            <div class="eng"><strong>Problem:</strong> Disease affects 1% of population. Test sensitivity 99%, specificity 95%. Given positive result, probability of disease?</div>
+            <div class="step-solution">
+                <div class="step"><span class="step-number">1</span> M=مريض، T+=نتيجة إيجابية <div class="eng">M=Diseased, T+=Positive test</div></div>
+                <div class="step"><span class="step-number">2</span> P(M)=0.01, P(T+|M)=0.99, P(T+|M^c)=0.05</div>
+                <div class="step"><span class="step-number">3</span> \(P(M|T+)=\frac{0.01×0.99}{0.01×0.99+0.99×0.05}=\frac{0.0099}{0.0099+0.0495}=0.1667\)<div class="eng">≈ 16.67%</div></div>
+                <div class="step"><span class="step-number">4</span> أي 16.67% فقط رغم دقة الاختبار العالية!<div class="eng">Only 16.67% despite high test accuracy!</div></div>
+            </div>
+        </div>
+
+        <!-- مثال 3 -->
+        <div class="example-card bayes-card">
+            <h3 class="text-gold">📌 مثال 3: صناديق الكرات</h3>
+            <div class="eng">📌 Example 3: Boxes of Balls</div>
+            <p><strong>المسألة:</strong> صندوق1: 3 حمراء، 2 زرقاء. صندوق2: 1 حمراء، 4 زرقاء. نختار صندوق عشوائياً ثم نسحب كرة. إذا كانت الكرة حمراء، ما احتمال أنها من الصندوق1؟</p>
+            <div class="eng"><strong>Problem:</strong> Box1: 3R,2B ; Box2: 1R,4B. Choose a box at random, then a ball. Given red ball, probability it came from Box1?</div>
+            <div class="step-solution">
+                <div class="step"><span class="step-number">1</span> P(B1)=0.5, P(B2)=0.5, P(R|B1)=3/5=0.6, P(R|B2)=1/5=0.2</div>
+                <div class="step"><span class="step-number">2</span> P(R)=0.5×0.6+0.5×0.2=0.3+0.1=0.4</div>
+                <div class="step"><span class="step-number">3</span> \(P(B1|R)=\frac{0.5×0.6}{0.4}=\frac{0.3}{0.4}=0.75\)<div class="eng">Probability = 0.75 (75%)</div></div>
+            </div>
+        </div>
+
+        <!-- مثال 4 -->
+        <div class="example-card bayes-card">
+            <h3 class="text-gold">📌 مثال 4: رسائل البريد الإلكتروني</h3>
+            <div class="eng">📌 Example 4: Email Spam Filter</div>
+            <p><strong>المسألة:</strong> 20% من الرسائل بريد عشوائي (spam). 90% من الرسائل العشوائية تحتوي كلمة "عرض"، و5% من الرسائل العادية تحتويها. إذا احتوت رسالة كلمة "عرض"، ما احتمال أنها عشوائية؟</p>
+            <div class="eng"><strong>Problem:</strong> 20% of emails are spam. 90% of spam contain "offer", 5% of non-spam contain it. If an email contains "offer", probability it is spam?</div>
+            <div class="step-solution">
+                <div class="step"><span class="step-number">1</span> S=spam, W=contains "offer", P(S)=0.2, P(W|S)=0.9, P(W|S^c)=0.05</div>
+                <div class="step"><span class="step-number">2</span> \(P(S|W)=\frac{0.2×0.9}{0.2×0.9+0.8×0.05}=\frac{0.18}{0.18+0.04}=0.818\)<div class="eng">≈ 81.8%</div></div>
+            </div>
+        </div>
+
+        <!-- مثال 5 -->
+        <div class="example-card bayes-card">
+            <h3 class="text-gold">📌 مثال 5: اختبار كشف المخدرات</h3>
+            <div class="eng">📌 Example 5: Drug Test</div>
+            <p><strong>المسألة:</strong> 5% من الموظفين يتعاطون المخدرات. اختبار كشف: حساسية 98%، نوعية 96%. إذا كانت نتيجة موظف إيجابية، ما احتمال تعاطيه؟</p>
+            <div class="eng"><strong>Problem:</strong> 5% of employees use drugs. Test sensitivity 98%, specificity 96%. Positive result → probability of drug use?</div>
+            <div class="step-solution">
+                <div class="step"><span class="step-number">1</span> D=متعاطي, T+=إيجابي, P(D)=0.05, P(T+|D)=0.98, P(T+|D^c)=0.04</div>
+                <div class="step"><span class="step-number">2</span> \(P(D|T+)=\frac{0.05×0.98}{0.05×0.98+0.95×0.04}=\frac{0.049}{0.049+0.038}=0.563\)<div class="eng">≈ 56.3%</div></div>
+            </div>
+        </div>
+
+        <!-- مثال 6 -->
+        <div class="example-card bayes-card">
+            <h3 class="text-gold">📌 مثال 6: ثلاث شركات تأمين</h3>
+            <div class="eng">📌 Example 6: Three Insurance Companies</div>
+            <p><strong>المسألة:</strong> شركة1: 50% من العملاء، شركة2: 30%، شركة3: 20%. نسب الشكاوى: 3%، 4%، 5%. إذا قدم عميل شكوى، ما احتمال أنه من شركة3؟</p>
+            <div class="eng"><strong>Problem:</strong> Company1: 50% clients, Co2: 30%, Co3: 20%. Complaint rates: 3%,4%,5%. Given complaint, probability from Co3?</div>
+            <div class="step-solution">
+                <div class="step">\(P(C3|شكوى)=\frac{0.2×0.05}{0.5×0.03+0.3×0.04+0.2×0.05}=\frac{0.01}{0.015+0.012+0.01}=\frac{0.01}{0.037}=0.27\)<div class="eng">≈ 27%</div></div>
+            </div>
+        </div>
+
+        <!-- مثال 7 -->
+        <div class="example-card bayes-card">
+            <h3 class="text-gold">📌 مثال 7: لعبة الحظ</h3>
+            <div class="eng">📌 Example 7: Three Coins Game</div>
+            <p><strong>المسألة:</strong> كيس به 3 عملات: عملة عادية، عملة برأسين، عملة بوجهين كتابة. نختار عملة عشوائياً ونرميها، تظهر صورة. ما احتمال أن تكون العملة هي ذات الرأسين؟</p>
+            <div class="eng"><strong>Problem:</strong> Bag with 3 coins: fair, two-headed, two-tailed. Pick random coin, toss, get heads. Probability it is the two-headed coin?</div>
+            <div class="step-solution">
+                <div class="step">\(P(H|عملة2)=\frac{1}{3}×1=\frac{1}{3}\)، \(P(H)=\frac{1}{3}×0.5+\frac{1}{3}×1+\frac{1}{3}×0=0.5\)، \(P(عملة2|H)=\frac{1/3}{0.5}=\frac{2}{3}\)<div class="eng">Probability = 2/3 ≈ 66.7%</div></div>
+            </div>
+        </div>
+
+        <!-- مثال 8 -->
+        <div class="example-card bayes-card">
+            <h3 class="text-gold">📌 مثال 8: نظام إنذار</h3>
+            <div class="eng">📌 Example 8: Alarm System</div>
+            <p><strong>المسألة:</strong> احتمال حريق 0.001. جهاز إنذار: يكشف الحريق بنسبة 99%، وينذر خطأ بنسبة 2%. إذا دق الإنذار، ما احتمال وجود حريق؟</p>
+            <div class="eng"><strong>Problem:</strong> Fire probability 0.001. Alarm detects fire 99%, false alarm 2%. Given alarm, probability of fire?</div>
+            <div class="step-solution">
+                <div class="step">\(P(حريق|إنذار)=\frac{0.001×0.99}{0.001×0.99+0.999×0.02}=\frac{0.00099}{0.00099+0.01998}=0.0472\)<div class="eng">≈ 4.72%</div></div>
+            </div>
+        </div>
+
+        <!-- مثال 9 -->
+        <div class="example-card bayes-card">
+            <h3 class="text-gold">📌 مثال 9: اختبار معرفة اللغة</h3>
+            <div class="eng">📌 Example 9: Language Test</div>
+            <p><strong>المسألة:</strong> 60% طلاب يتحدثون العربية، 30% الإنجليزية، 10% الفرنسية. اختبار: 80% من العرب يجتازون، 70% من الإنجليز، 90% من الفرنسيين. إذا اجتاز طالب، ما احتمال أنه يتحدث العربية؟</p>
+            <div class="eng"><strong>Problem:</strong> 60% Arabic, 30% English, 10% French speakers. Pass rates: 80%,70%,90%. Given student passed, probability speaks Arabic?</div>
+            <div class="step-solution">
+                <div class="step">\(P(A|اجتياز)=\frac{0.6×0.8}{0.6×0.8+0.3×0.7+0.1×0.9}=\frac{0.48}{0.48+0.21+0.09}=0.615\)<div class="eng">≈ 61.5%</div></div>
+            </div>
+        </div>
+
+        <!-- مثال 10 -->
+        <div class="example-card bayes-card">
+            <h3 class="text-gold">📌 مثال 10: فحص جودة المنتج</h3>
+            <div class="eng">📌 Example 10: Product Quality Inspection</div>
+            <p><strong>المسألة:</strong> 70% منتج من خط إنتاج A، 30% من خط B. نسبة العيوب: A: 5%، B: 8%. إذا كان المنتج معيباً، ما احتمال أنه من خط A؟</p>
+            <div class="eng"><strong>Problem:</strong> 70% from line A, 30% from line B. Defect rates: A 5%, B 8%. Given defective, probability from line A?</div>
+            <div class="step-solution">
+                <div class="step">\(P(A|عيب)=\frac{0.7×0.05}{0.7×0.05+0.3×0.08}=\frac{0.035}{0.035+0.024}=0.593\)<div class="eng">≈ 59.3%</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== القسم 4: ملخص القوانين ==================== -->
+    <div class="chapter-title">📚 ملخص جميع القوانين في صفحة واحدة</div>
+    <div class="eng" style="margin-top:-15px; margin-bottom:15px;">📚 Summary of All Formulas on One Page</div>
+    
+    <div class="card">
+        <div class="card-title">📊 جدول القوانين الأساسية <span class="eng-inline">| Key Formulas Table</span></div>
+        <div class="math">\[
+            \begin{array}{|l|l|}
+            \hline
+            \text{التباديل} & P(n,r) = \frac{n!}{(n-r)!} \\
+            \text{التوافيق} & C(n,r) = \frac{n!}{r!(n-r)!} \\
+            \text{قاعدة الجمع} & P(A\cup B)=P(A)+P(B)-P(A\cap B) \\
+            \text{الاحتمال الشرطي} & P(B|A)=\frac{P(A\cap B)}{P(A)} \\
+            \text{الاستقلال} & P(A\cap B)=P(A)P(B) \\
+            \text{قانون الاحتمال الكلي} & P(A)=\sum P(B_i)P(A|B_i) \\
+            \text{قاعدة بايز} & P(B_j|A)=\frac{P(B_j)P(A|B_j)}{\sum P(B_i)P(A|B_i)} \\
+            \text{القيمة المتوقعة (متقطع)} & E(X)=\sum x f(x) \\
+            \text{القيمة المتوقعة (متصل)} & E(X)=\int x f(x)dx \\
+            \text{التباين} & Var(X)=E(X^2)-[E(X)]^2 \\
+            \text{الخصائص الخطية} & E(aX+b)=aE(X)+b,\; Var(aX+b)=a^2Var(X) \\
+            \text{Binomial} & P(X=k)=\binom{n}{k}p^k(1-p)^{n-k},\; E=np,\; Var=np(1-p) \\
+            \text{Poisson} & P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!},\; E=\lambda,\; Var=\lambda \\
+            \text{Geometric} & P(X=k)=(1-p)^{k-1}p,\; E=1/p,\; Var=(1-p)/p^2 \\
+            \text{Exponential} & f(x)=\lambda e^{-\lambda x},\; E=1/\lambda,\; Var=1/\lambda^2 \\
+            \text{Uniform} & f(x)=\frac{1}{b-a},\; E=\frac{a+b}{2},\; Var=\frac{(b-a)^2}{12} \\
+            \hline
+            \end{array}
+        \]</div>
+        <div class="eng" style="margin-top:12px;">📖 English term mapping: Permutations, Combinations, Addition rule, Conditional probability, Independence, Law of total probability, Bayes’ theorem, Expectation (discrete/continuous), Variance, Linearity, Binomial, Poisson, Geometric, Exponential, Uniform.</div>
+    </div>
+
+    <!-- ==================== القسم 5: نصائح لاستخدام بايز ==================== -->
+    <div class="card">
+        <div class="card-title">💡 نصائح مهمة عند استخدام قاعدة بايز <span class="eng-inline">| Important Tips for Using Bayes' Theorem</span></div>
+        <div class="key-point">
+            <p>1️⃣ <strong class="text-gold">حدد الأحداث:</strong> B1, B2, ..., Bn (الأسباب/الفرضيات) و A (الحدث المشاهد)</p>
+            <div class="eng">1️⃣ Identify events: B1,B2,...,Bn (causes/hypotheses) and A (observed event)</div>
+            <p>2️⃣ <strong class="text-gold">تأكد من أن P(Bi) معروفة:</strong> هذه هي الاحتمالات السابقة (Prior)</p>
+            <div class="eng">2️⃣ Ensure P(Bi) are known: these are the prior probabilities</div>
+            <p>3️⃣ <strong class="text-gold">احسب P(A|Bi):</strong> احتمالية الحدث المشاهد بشرط كل سبب</p>
+            <div class="eng">3️⃣ Compute P(A|Bi): likelihood of the observed event given each cause</div>
+            <p>4️⃣ <strong class="text-gold">استخدم قانون الاحتمال الكلي لحساب P(A):</strong> المقام في صيغة بايز</p>
+            <div class="eng">4️⃣ Use the law of total probability to compute P(A): denominator in Bayes formula</div>
+            <p>5️⃣ <strong class="text-gold">تذكر أن بايز تستخدم لتحديث المعرفة:</strong> الاحتمال البعدي = (الاحتمال السابق × الدليل) / (الاحتمال الكلي)</p>
+            <div class="eng">5️⃣ Bayes updates knowledge: posterior = (prior × likelihood) / (total probability)</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <button class="footer-btn" onclick="window.print()">📥 حفظ كـ PDF</button>
+        <div class="eng" style="display:inline-block; margin-right:10px;">Save as PDF</div>
+        <button class="footer-btn" onclick="location.reload()">🔄 تحديث</button>
+        <div class="eng" style="display:inline-block; margin-right:10px;">Refresh</div>
+        <p class="text-gold">📊 جامعة تبوك – كلية العلوم – قسم الإحصاء | STAT1253</p>
+        <div class="eng">University of Tabuk – Faculty of Science – Statistics Department | STAT1253</div>
+        <p class="text-aqua">✨ المرجع الشامل: قوانين الاحتمالات + 10 أمثلة على قاعدة بايز + أمثلة على الاحتمال الشرطي</p>
+        <div class="eng">✨ Comprehensive reference: Probability laws + 10 Bayes' theorem examples + conditional probability examples</div>
+    </div>
+</div>
+<button class="print-btn" onclick="window.print()">🖨️</button>
+
+<script>
+    if (typeof MathJax !== 'undefined') {
+        MathJax.typesetPromise();
+    }
+</script>
+</body>
+</html>
